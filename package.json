@@ -1,0 +1,112 @@
+{
+  "name": "vscode-agentguard",
+  "displayName": "GoPlus AgentGuard",
+  "description": "See AgentGuard's tool-call decisions live in your editor: status-bar level, recent allow/deny/ask events, and quick commands to flip protection levels.",
+  "version": "0.1.0",
+  "publisher": "theyavuzarslan",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["agentguard", "ai-agent", "security", "guard", "cline", "claude-code", "continue"],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "agentguard",
+          "title": "AgentGuard",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "agentguard": [
+        {
+          "id": "agentguard.recentEvents",
+          "name": "Recent decisions",
+          "icon": "$(history)",
+          "contextualTitle": "AgentGuard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "agentguard.showStatus",
+        "title": "AgentGuard: Show status",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "agentguard.openAuditLog",
+        "title": "AgentGuard: Open audit log",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "agentguard.setLevel",
+        "title": "AgentGuard: Set protection level…",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "agentguard.refresh",
+        "title": "AgentGuard: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "agentguard.refresh",
+          "when": "view == agentguard.recentEvents",
+          "group": "navigation"
+        },
+        {
+          "command": "agentguard.openAuditLog",
+          "when": "view == agentguard.recentEvents",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AgentGuard",
+      "properties": {
+        "agentguard.homeDir": {
+          "type": "string",
+          "default": "",
+          "description": "Override the AgentGuard home directory (defaults to $AGENTGUARD_HOME or ~/.agentguard)."
+        },
+        "agentguard.recentEventsLimit": {
+          "type": "number",
+          "default": 50,
+          "minimum": 10,
+          "maximum": 500,
+          "description": "How many audit events to show in the sidebar."
+        },
+        "agentguard.statusBarMode": {
+          "type": "string",
+          "enum": ["level-and-counts", "level-only", "off"],
+          "default": "level-and-counts",
+          "description": "What the status bar item shows."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theyavuzarslan/vscode-agentguard.git"
+  },
+  "license": "MIT"
+}
